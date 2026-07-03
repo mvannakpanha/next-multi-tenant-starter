@@ -1,0 +1,168 @@
+{
+  "common": {
+    "comingSoon": "This page is under construction."
+  },
+  "home": {
+    "tagline": "Next.js 16 · Prisma · PostgreSQL · NextAuth v5",
+    "getStarted": "Get started",
+    "signIn": "Sign in"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "inventory": "Inventory",
+    "items": "Items",
+    "itemGroups": "Item Groups",
+    "warehouses": "Warehouses",
+    "operations": "Operations",
+    "materialRequests": "Material Requests",
+    "borrowReturns": "Borrow & Returns",
+    "stockTransactions": "Stock Transactions",
+    "analytics": "Analytics",
+    "reports": "Reports",
+    "admin": "Admin",
+    "organization": "Organization",
+    "settings": "Settings",
+    "profile": "Profile"
+  },
+  "userMenu": {
+    "account": "Account",
+    "profile": "Profile",
+    "signOut": "Sign out",
+    "systemAdmin": "System Admin",
+    "noRole": "No role assigned"
+  },
+  "org": {
+    "title": "Organization",
+    "activeOrg": "Active organization",
+    "roleAdmin": "Admin",
+    "roleMember": "Member",
+    "themeColor": "Theme color",
+    "themeColorDescription": "Pick a theme color for this organization. It applies instantly for everyone in the organization.",
+    "adminOnly": "Only organization admins can change this.",
+    "yourOrgs": "Your organizations",
+    "yourOrgsDescription": "Organizations you belong to. Switch to make one active.",
+    "active": "Active",
+    "switch": "Switch",
+    "createTitle": "Create organization",
+    "createDescription": "Start a new organization with its own branches, members, and settings. You become its admin.",
+    "orgNamePlaceholder": "Organization name",
+    "create": "Create",
+    "noOrg": "You don't belong to any organization yet. Create one below to get started."
+  },
+  "onboarding": {
+    "createTitle": "Create your organization",
+    "createDescription": "You're not part of any organization yet. Create one to get started — you'll automatically become its admin.",
+    "selectTitle": "Select a workspace",
+    "selectDescription": "You belong to more than one organization. Choose which one to continue with."
+  },
+  "branch": {
+    "title": "Branches",
+    "description": "Branches within this organization. Most features — stock, orders, and more — are scoped to a branch.",
+    "adminOnly": "Only organization admins can manage branches.",
+    "notOrgMember": "That user isn't a member of this organization yet.",
+    "createTitle": "Add branch",
+    "branchNamePlaceholder": "Branch name",
+    "add": "Add branch",
+    "rename": "Rename",
+    "save": "Save",
+    "cancel": "Cancel",
+    "archive": "Archive",
+    "archiveConfirm": "Archive this branch? Members will lose access to it until it's restored.",
+    "noBranches": "No branches yet.",
+    "membersCount": "{count, plural, =0 {No members} one {# member} other {# members}}",
+    "manageMembers": "Manage members",
+    "noMembers": "No members assigned to this branch yet.",
+    "selectMember": "Select a member",
+    "selectRole": "Select a role",
+    "addMember": "Add",
+    "remove": "Remove",
+    "switcher": {
+      "current": "Branch",
+      "noAccess": "No branch access",
+      "select": "Select a branch"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "language": "Language",
+    "languageDescription": "Select your preferred display language."
+  },
+  "auth": {
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "login": {
+      "title": "Welcome back",
+      "description": "Sign in to your account to continue.",
+      "google": "Continue with Google",
+      "or": "OR",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "noAccount": "Don't have an account?",
+      "signUp": "Sign up"
+    },
+    "signup": {
+      "title": "Create an account",
+      "description": "Get started with your workspace.",
+      "google": "Sign up with Google",
+      "or": "OR",
+      "name": "Name",
+      "namePlaceholder": "Your name",
+      "email": "Email",
+      "password": "Password",
+      "confirmPassword": "Confirm password",
+      "submit": "Create account",
+      "hasAccount": "Already have an account?",
+      "signIn": "Sign in"
+    },
+    "verify": {
+      "title": "Verify your email",
+      "description": "We sent a 6-digit code to {email}. Enter it below to finish creating your account.",
+      "codeLabel": "Verification code",
+      "submit": "Verify & create account",
+      "resend": "Resend code",
+      "back": "Change details",
+      "codeSent": "A verification code has been sent to your email.",
+      "codeAlreadySent": "We recently sent a code to this email. Check your inbox.",
+      "resendCooldown": "Please wait a minute before requesting another code.",
+      "invalid": "That code is incorrect. Please try again.",
+      "expired": "That code has expired. Request a new one.",
+      "tooManyAttempts": "Too many incorrect attempts. Request a new code."
+    },
+    "errors": {
+      "invalidCredentials": "Invalid email or password.",
+      "somethingWentWrong": "Something went wrong. Please try again.",
+      "emailExists": "An account with this email already exists.",
+      "signInAfterSignupFailed": "Account created, but sign-in failed. Please log in."
+    },
+    "validation": {
+      "emailInvalid": "Enter a valid email address.",
+      "nameMin": "Name must be at least 2 characters.",
+      "nameMax": "Name must be at most 100 characters.",
+      "passwordRequired": "Password is required.",
+      "passwordMin": "Password must be at least 8 characters.",
+      "passwordMax": "Password must be at most 72 characters.",
+      "confirmPasswordRequired": "Please confirm your password.",
+      "passwordsMismatch": "Passwords do not match."
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcome": "Welcome back, {name}",
+    "overview": "Here's an overview of your workspace.",
+    "stats": {
+      "organizations": "Organizations",
+      "branches": "Branches",
+      "members": "Members"
+    },
+    "session": {
+      "title": "Session",
+      "description": "Details from your NextAuth session",
+      "userId": "User ID:",
+      "email": "Email:",
+      "systemAdmin": "System admin:",
+      "yes": "Yes",
+      "no": "No"
+    }
+  }
+}

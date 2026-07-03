@@ -1,0 +1,197 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Auth models — shaped for @auth/prisma-adapter so OAuth providers (Google,
+// GitHub, ...) are a config change, not a migration. `passwordHash` and
+// `isSystemAdmin` are our additions on top of the adapter's expected shape.
+// ---------------------------------------------------------------------------
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  passwordHash  String? // null for OAuth-only users
+  isSystemAdmin Boolean   @default(false)
+  locale        String    @default("en") // UI language preference: "en" | "km"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts          Account[]
+  sessions          Session[]
+  memberships       UserOrganization[]
+  branchMemberships BranchUser[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Multi-tenant models — shared database, shared schema. Data isolation is
+// enforced at the application layer via organizationId (and branchId).
+// ---------------------------------------------------------------------------
+
+enum OrganizationRole {
+  ADMIN
+  MEMBER
+}
+
+model Organization {
+  id         String    @id @default(cuid())
+  name       String
+  themeColor String    @default("blue") // Tailwind palette name, see lib/theme.ts
+  archivedAt DateTime? // soft delete
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  members  UserOrganization[]
+  branches Branch[]
+  roles    Role[] // custom roles scoped to this org; global templates have organizationId = null
+}
+
+model UserOrganization {
+  id             String           @id @default(cuid())
+  userId         String
+  organizationId String
+  role           OrganizationRole @default(MEMBER)
+  createdAt      DateTime         @default(now())
+
+  user         User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+model Branch {
+  id             String    @id @default(cuid())
+  name           String
+  organizationId String
+  archivedAt     DateTime? // soft delete
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  organization Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  branchUsers  BranchUser[]
+
+  @@index([organizationId])
+}
+
+// ---------------------------------------------------------------------------
+// RBAC — Permission -> Role -> Branch Assignment -> User. Roles are assigned
+// per branch (a user's responsibilities can differ branch to branch); an
+// Organization Admin bypasses these checks entirely within their org (see
+// authorization flow in CLAUDE.md) rather than needing a BranchUser row for
+// every branch.
+// ---------------------------------------------------------------------------
+
+model Permission {
+  id          String @id @default(cuid())
+  key         String @unique // e.g. "branch.manage_users"
+  description String
+
+  roles RolePermission[]
+}
+
+model Role {
+  id             String   @id @default(cuid())
+  name           String
+  // null = system-default/global role template available to every
+  // organization out of the box; set = a custom role owned by that org.
+  organizationId String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  organization Organization?     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  permissions  RolePermission[]
+  branchUsers  BranchUser[]
+
+  @@unique([organizationId, name])
+  @@index([organizationId])
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+  @@index([permissionId])
+}
+
+// A user's role within one specific branch. Branch membership (who can act
+// in a branch at all) and role (what they can do there) are the same row —
+// there's exactly one role per user per branch.
+model BranchUser {
+  id        String   @id @default(cuid())
+  branchId  String
+  userId    String
+  roleId    String
+  createdAt DateTime @default(now())
+
+  branch Branch @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role   Role   @relation(fields: [roleId], references: [id])
+
+  @@unique([branchId, userId])
+  @@index([branchId])
+  @@index([userId])
+  @@index([roleId])
+}
+
+// One active signup OTP per email; account is only created after the code
+// is verified. Hashed so a DB leak doesn't expose live codes.
+model EmailVerificationCode {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  codeHash  String
+  attempts  Int      @default(0)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
