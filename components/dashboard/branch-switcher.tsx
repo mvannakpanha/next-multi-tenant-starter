@@ -26,7 +26,7 @@ function BranchGlyph({ muted = false }: { muted?: boolean }) {
   return (
     <div
       className={cn(
-        "flex aspect-square size-8 shrink-0 items-center justify-center rounded-md",
+        "flex aspect-square size-8 shrink-0 items-center justify-center rounded-sm",
         muted
           ? "bg-sidebar-accent text-sidebar-foreground/50"
           : "bg-primary/10 text-primary",

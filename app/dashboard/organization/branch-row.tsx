@@ -72,14 +72,12 @@ export function BranchRow({
         {editing ? (
           <form
             action={onRenameSubmit}
+            noValidate
             className="flex flex-1 items-center gap-2"
           >
             <Input
               name="name"
               defaultValue={branch.name}
-              required
-              minLength={2}
-              maxLength={100}
               autoFocus
               className="h-8 max-w-64"
             />
@@ -159,7 +157,7 @@ export function BranchRow({
       )}
 
       {membersOpen && (
-        <div className="flex flex-col gap-3 rounded-lg border bg-muted/30 p-3">
+        <div className="flex flex-col gap-3 rounded-sm border bg-muted/30 p-3">
           {members.length === 0 ? (
             <p className="text-sm text-muted-foreground">{t("noMembers")}</p>
           ) : (
@@ -268,6 +266,7 @@ function AssignMemberForm({
     <form
       key={formKey}
       action={onSubmit}
+      noValidate
       className="flex flex-wrap items-center gap-2"
     >
       <Select name="userId" items={memberLabels}>

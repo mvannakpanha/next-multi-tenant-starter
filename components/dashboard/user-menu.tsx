@@ -41,7 +41,7 @@ export function UserMenu({ user, roleName }: UserMenuProps) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="group flex cursor-pointer items-center gap-3 rounded-lg p-1.5 outline-none hover:bg-primary/10 focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-primary/10">
+      <DropdownMenuTrigger className="group flex cursor-pointer items-center gap-3 rounded-sm p-1.5 outline-none hover:bg-primary/10 focus-visible:ring-3 focus-visible:ring-ring/50 aria-expanded:bg-primary/10">
         <div className="hidden flex-col items-end sm:flex">
           <span className="text-sm font-medium group-hover:text-primary group-aria-expanded:text-primary">
             {user.name ?? user.email}

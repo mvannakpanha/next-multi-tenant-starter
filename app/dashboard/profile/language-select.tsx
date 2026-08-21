@@ -33,7 +33,7 @@ export function LanguageSelect() {
             disabled={isPending}
             onClick={() => startTransition(() => setLocale(language.value))}
             className={cn(
-              "relative flex cursor-pointer flex-col items-start rounded-xl border p-4 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
+              "relative flex cursor-pointer flex-col items-start rounded-sm border p-4 text-left outline-none transition-colors hover:bg-muted/50 focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50",
               selected && "border-primary/20 bg-primary/10 hover:bg-primary/10"
             )}
           >

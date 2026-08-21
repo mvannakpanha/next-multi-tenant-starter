@@ -112,7 +112,7 @@ export function AppSidebar({
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
-              <div className="flex w-8 h-8 shrink-0 items-center justify-center rounded-lg bg-primary group-data-[collapsible=icon]:w-8">
+              <div className="flex w-8 h-8 shrink-0 items-center justify-center rounded-sm bg-primary group-data-[collapsible=icon]:w-8">
                 <Image
                   src="/icon.svg"
                   alt=""

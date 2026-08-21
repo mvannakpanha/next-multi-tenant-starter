@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { useTranslations } from "next-intl";
@@ -36,6 +36,16 @@ export function LoginForm() {
     createLoginSchema(tValidation).shape,
   );
 
+  // Controlled values: React 19 resets uncontrolled inputs after a form
+  // action, which would wipe what the user typed right when a submit fails
+  // and they need to recheck it.
+  const [values, setValues] = useState({ email: "", password: "" });
+
+  function updateField(name: keyof typeof values, value: string) {
+    setValues((prev) => ({ ...prev, [name]: value }));
+    validateField(name, value);
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -49,7 +59,7 @@ export function LoginForm() {
           <span className="text-xs text-muted-foreground">{t("or")}</span>
           <Separator className="flex-1" />
         </div>
-        <form action={formAction} className="flex flex-col gap-4">
+        <form action={formAction} noValidate className="flex flex-col gap-4">
           {state?.error && (
             <Alert variant="destructive">
               <AlertDescription>{state.error}</AlertDescription>
@@ -65,8 +75,8 @@ export function LoginForm() {
               type="email"
               placeholder="you@example.com"
               autoComplete="email"
-              required
-              onChange={(e) => validateField("email", e.target.value)}
+              value={values.email}
+              onChange={(e) => updateField("email", e.target.value)}
             />
             <FieldErrors
               errors={fieldErrors("email", state?.fieldErrors?.email)}
@@ -81,8 +91,8 @@ export function LoginForm() {
               name="password"
               placeholder="••••••••"
               autoComplete="current-password"
-              required
-              onChange={(e) => validateField("password", e.target.value)}
+              value={values.password}
+              onChange={(e) => updateField("password", e.target.value)}
             />
             <FieldErrors
               errors={fieldErrors("password", state?.fieldErrors?.password)}

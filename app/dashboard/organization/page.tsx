@@ -78,7 +78,7 @@ export default async function OrganizationPage() {
               {t("yourOrgsDescription")}
             </p>
           </div>
-          <ul className="flex flex-col divide-y rounded-xl border">
+          <ul className="flex flex-col divide-y rounded-sm border">
             {memberships.map((membership) => (
               <li
                 key={membership.id}

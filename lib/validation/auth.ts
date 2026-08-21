@@ -46,5 +46,11 @@ export function createSignupSchema(t: Translator) {
   );
 }
 
+export function createOtpSchema(t: Translator) {
+  return z.object({
+    otp: z.string().regex(/^\d{6}$/, t("otpInvalid")),
+  });
+}
+
 export type LoginInput = z.infer<ReturnType<typeof createLoginSchema>>;
 export type SignupInput = z.infer<ReturnType<typeof createSignupSchema>>;

@@ -10,7 +10,10 @@ import { GoogleButton } from "@/app/(auth)/_components/google-button";
 import { PasswordInput } from "@/app/(auth)/_components/password-input";
 import { RequiredMark } from "@/app/(auth)/_components/required-mark";
 import { useInlineValidation } from "@/app/(auth)/_components/use-inline-validation";
-import { createSignupFieldsSchema } from "@/lib/validation/auth";
+import {
+  createOtpSchema,
+  createSignupFieldsSchema,
+} from "@/lib/validation/auth";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import {
@@ -33,9 +36,10 @@ export function SignupForm() {
     signup,
     undefined,
   );
-  const { validateField, setFieldError, fieldErrors } = useInlineValidation(
-    createSignupFieldsSchema(tValidation).shape,
-  );
+  const { validateField, setFieldError, fieldErrors } = useInlineValidation({
+    ...createSignupFieldsSchema(tValidation).shape,
+    ...createOtpSchema(tValidation).shape,
+  });
 
   // "Change details" flips back to the fields while state.step stays
   // "verify"; any new action result returns the user to the server's step.
@@ -51,6 +55,7 @@ export function SignupForm() {
     email: "",
     password: "",
     confirmPassword: "",
+    otp: "",
   });
 
   function updateField(name: keyof typeof values, value: string) {
@@ -88,7 +93,7 @@ export function SignupForm() {
             </div>
           </>
         )}
-        <form action={formAction} className="flex flex-col gap-4">
+        <form action={formAction} noValidate className="flex flex-col gap-4">
           {state?.error && (
             <Alert variant="destructive">
               <AlertDescription>{state.error}</AlertDescription>
@@ -113,7 +118,6 @@ export function SignupForm() {
                 name="name"
                 placeholder={t("namePlaceholder")}
                 autoComplete="name"
-                required
                 value={values.name}
                 onChange={(e) => updateField("name", e.target.value)}
               />
@@ -131,7 +135,6 @@ export function SignupForm() {
                 type="email"
                 placeholder="you@example.com"
                 autoComplete="email"
-                required
                 value={values.email}
                 onChange={(e) => updateField("email", e.target.value)}
               />
@@ -148,7 +151,6 @@ export function SignupForm() {
                 name="password"
                 placeholder="••••••••"
                 autoComplete="new-password"
-                required
                 value={values.password}
                 onChange={(e) => {
                   updateField("password", e.target.value);
@@ -168,7 +170,6 @@ export function SignupForm() {
                 name="confirmPassword"
                 placeholder="••••••••"
                 autoComplete="new-password"
-                required
                 value={values.confirmPassword}
                 onChange={(e) => {
                   updateField("confirmPassword", e.target.value);
@@ -197,12 +198,16 @@ export function SignupForm() {
                   id="otp"
                   name="otp"
                   inputMode="numeric"
-                  pattern="[0-9]{6}"
-                  maxLength={6}
                   placeholder="000000"
                   autoComplete="one-time-code"
-                  required
+                  value={values.otp}
+                  onChange={(e) =>
+                    updateField("otp", e.target.value)
+                  }
                   className="text-center font-mono text-lg tracking-[0.4em]"
+                />
+                <FieldErrors
+                  errors={fieldErrors("otp", state?.fieldErrors?.otp)}
                 />
               </div>
               <Button type="submit" className="w-full" disabled={pending}>
@@ -216,7 +221,6 @@ export function SignupForm() {
                   size="sm"
                   name="intent"
                   value="resend"
-                  formNoValidate
                   disabled={pending}
                 >
                   {tVerify("resend")}

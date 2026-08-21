@@ -8,7 +8,11 @@ import { signIn, signOut } from "@/auth";
 import { APP_NAME } from "@/lib/config";
 import { prisma } from "@/lib/db/client";
 import { sendEmail } from "@/lib/email";
-import { createLoginSchema, createSignupSchema } from "@/lib/validation/auth";
+import {
+  createLoginSchema,
+  createOtpSchema,
+  createSignupSchema,
+} from "@/lib/validation/auth";
 import {
   createEmailVerificationCode,
   verifyEmailCode,
@@ -117,8 +121,19 @@ export async function signup(
       : { step: "verify", email, info: t("verify.codeAlreadySent") };
   }
 
+  const otpParsed = createOtpSchema(tValidation).safeParse({
+    otp: otp.trim(),
+  });
+  if (!otpParsed.success) {
+    return {
+      step: "verify",
+      email,
+      fieldErrors: z.flattenError(otpParsed.error).fieldErrors,
+    };
+  }
+
   // Phase 2 — the code must match what we emailed.
-  const verdict = await verifyEmailCode(email, otp.trim());
+  const verdict = await verifyEmailCode(email, otpParsed.data.otp);
   if (verdict !== "valid") {
     return { step: "verify", email, error: t(`verify.${verdict}`) };
   }

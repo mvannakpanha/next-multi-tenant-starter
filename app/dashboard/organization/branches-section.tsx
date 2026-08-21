@@ -59,7 +59,7 @@ export async function BranchesSection({
       {branches.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t("noBranches")}</p>
       ) : (
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y rounded-sm border">
           {branches.map((branch) => (
             <BranchRow
               key={branch.id}

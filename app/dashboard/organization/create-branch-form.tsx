@@ -19,14 +19,15 @@ export function CreateBranchForm({
   >(createBranchForOrg, undefined);
 
   return (
-    <form action={formAction} className="flex max-w-md flex-col gap-2">
+    <form
+      action={formAction}
+      noValidate
+      className="flex max-w-md flex-col gap-2"
+    >
       <div className="flex gap-2">
         <Input
           name="name"
           placeholder={t("branchNamePlaceholder")}
-          required
-          minLength={2}
-          maxLength={100}
           disabled={isPending}
         />
         <Button type="submit" disabled={isPending}>

@@ -42,7 +42,7 @@ export function SelectWorkspaceGate({
           <DialogTitle>{t("selectTitle")}</DialogTitle>
           <DialogDescription>{t("selectDescription")}</DialogDescription>
         </DialogHeader>
-        <ul className="flex flex-col divide-y rounded-xl border">
+        <ul className="flex flex-col divide-y rounded-sm border">
           {memberships.map((membership) => (
             <li key={membership.id}>
               <button
